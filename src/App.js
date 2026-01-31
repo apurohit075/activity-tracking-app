@@ -1,23 +1,31 @@
-import logo from './logo.svg';
-import './App.css';
+import logo from "./logo.svg";
+import "./App.css";
+import { BrowserRouter, Routes, Route } from "react-router";
+import { Header } from "./componet/Header";
+import Activity from "./Activity";
+import { Typing } from "./componet/Typing";
+import SpeedDial from "./componet/SpeedDail";
 
+import MultilineTextFields from "./pages/Create";
+import { Desbod } from "./pages/Desbod";
+import { Home } from "./pages/Home";
 function App() {
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <div className="pro">
+        <div className="active">
+          <Activity />
+        </div>
+        <div className="content">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/c" element={<MultilineTextFields />} />
+            <Route path="/d" element={<Desbod />} />
+          </Routes>
+        </div>
+
+        <SpeedDial />
+      </div>
     </div>
   );
 }
